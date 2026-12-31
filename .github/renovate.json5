@@ -6,7 +6,9 @@
     'github>linuzctl/k8s-gitops//.github/renovate/semanticCommits.json5',
   ],
   semanticCommits: 'enabled',
-  dependencyDashboard: true,
+  dependencyDashboard: {
+    enabled: true,
+  },
   separateMajorMinor: true,
   timezone: 'Europe/Zurich',
   assignees: [
@@ -53,7 +55,7 @@
       matchStrings: [
         'registryUrl=(?<registryUrl>\\S+) chart=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\n.*?v?(?<currentValue>[^-\\s]*)\n',
         'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\s.*tag:\\s(?<currentValue>.+)',
-        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\s.*https:\\/\\/github\\.com\\/[^\\n]+\\/releases\\/download\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)\\/'
+        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\s.*https:\\/\\/github\\.com\\/[^\\n]+\\/releases\\/download\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+)\\/',
       ],
       datasourceTemplate: '{{#if datasource}}{{{datasource}}}{{else}}helm{{/if}}',
       versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
@@ -78,7 +80,7 @@
         '/cluster/flux-system/fluxinstance\\.ya?ml$/',
       ],
       matchStrings: [
-        'version:\\s*"?(?<currentValue>[0-9.]+)"?'
+        'version:\\s*"?(?<currentValue>[0-9.]+)"?',
       ],
       datasourceTemplate: 'docker',
       depNameTemplate: 'ghcr.io/fluxcd/flux-manifests',
@@ -111,7 +113,7 @@
       matchPackageNames: [
         'ghcr.io/renovatebot/charts/renovate',
       ],
-    }
+    },
   ],
   'pre-commit': {
     enabled: true,
